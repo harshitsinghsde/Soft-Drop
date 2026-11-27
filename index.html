@@ -1,496 +1,62 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SoftDrop | Pure Water. Simply Better.</title>
-
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoftDrop — Pure water. Simply better.</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
-* { box-sizing:border-box; margin:0; padding:0; }
-
-body {
-  font-family: Arial, sans-serif;
-  color:#17364c;
-  background:#fff;
-  overflow-x:hidden;
-}
-
-nav {
-  height:78px;
-  padding:0 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid #edf1f4;
-}
-
-.logo {
-  font-size:29px;
-  font-weight:800;
-  letter-spacing:-1.5px;
-  color:#153c59;
-}
-
-.logo span { color:#45a8d1; }
-
-nav a {
-  text-decoration:none;
-  color:#526879;
-  margin-left:28px;
-  font-size:13px;
-}
-
-.nav-btn, .cta {
-  background:#153c59;
-  color:white;
-  border:0;
-  border-radius:30px;
-  padding:13px 23px;
-  cursor:pointer;
-  text-decoration:none;
-  display:inline-block;
-}
-
-.hero {
-  min-height:680px;
-  padding:55px 7%;
-  display:grid;
-  grid-template-columns:0.9fr 1.1fr;
-  align-items:center;
-  background:radial-gradient(ellipse at 75% 45%,#e8f6fb 0%,#fff 65%);
-}
-
-.eyebrow {
-  color:#3a9cc5;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:3px;
-  margin-bottom:22px;
-}
-
-h1 {
-  font-size:clamp(48px,6vw,78px);
-  line-height:1.04;
-  letter-spacing:-4px;
-  color:#15364e;
-  max-width:520px;
-}
-
-h1 span { color:#42a8cf; }
-
-.description {
-  margin:25px 0 30px;
-  color:#71818c;
-  font-size:17px;
-  line-height:1.8;
-  max-width:420px;
-}
-
-.hero-actions {
-  display:flex;
-  align-items:center;
-  gap:20px;
-}
-
-.secondary {
-  color:#153c59;
-  text-decoration:none;
-  font-size:14px;
-  font-weight:bold;
-}
-
-.viewer {
-  height:540px;
-  position:relative;
-}
-
-#product {
-  width:100%;
-  height:100%;
-  display:block;
-  cursor:grab;
-}
-
-.viewer-label {
-  position:absolute;
-  bottom:15px;
-  left:50%;
-  transform:translateX(-50%);
-  color:#8299a6;
-  font-size:11px;
-  letter-spacing:2px;
-  white-space:nowrap;
-  pointer-events:none;
-}
-
-.features {
-  padding:90px 7%;
-  text-align:center;
-  background:#f7fafc;
-}
-
-.section-title {
-  font-size:38px;
-  letter-spacing:-1.5px;
-  margin:15px auto;
-}
-
-.section-desc {
-  color:#80909b;
-  line-height:1.8;
-  max-width:540px;
-  margin:0 auto 45px;
-}
-
-.feature-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-}
-
-.feature {
-  padding:35px 25px;
-  background:white;
-  border:1px solid #edf1f4;
-  border-radius:18px;
-}
-
-.feature-icon {
-  font-size:35px;
-  margin-bottom:20px;
-}
-
-.feature h3 { margin-bottom:12px; }
-
-.feature p {
-  color:#84929b;
-  font-size:14px;
-  line-height:1.7;
-}
-
-.product-story {
-  padding:100px 7%;
-  text-align:center;
-}
-
-.product-story h2 {
-  font-size:42px;
-  margin-bottom:20px;
-}
-
-.product-story p {
-  color:#80909b;
-  max-width:600px;
-  line-height:1.8;
-  margin:auto;
-}
-
-footer {
-  padding:35px 7%;
-  background:#153c59;
-  color:white;
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-}
-
-@media(max-width:750px) {
-  nav { padding:0 5%; }
-  nav a:not(.nav-btn) { display:none; }
-  .hero {
-    grid-template-columns:1fr;
-    padding:65px 6% 25px;
-    text-align:center;
-  }
-  h1 { margin:auto; }
-  .description { margin:20px auto; }
-  .hero-actions { justify-content:center; }
-  .viewer { height:410px; }
-  .feature-grid { grid-template-columns:1fr; }
-  .section-title { font-size:31px; }
-}
+:root{--navy:#123b56;--blue:#3c9dc3;--muted:#738794;--line:#e8eef1;--paper:#f6fafb}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--navy);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff}nav{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:2;background:#ffffffd9;backdrop-filter:blur(12px)}.logo{font-size:26px;font-weight:800;letter-spacing:-1.4px}.logo span{color:var(--blue)}nav>div:last-child{display:flex;align-items:center;gap:30px}nav a{font-size:13px;color:#506876;text-decoration:none}.pill{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:white;padding:13px 21px;border-radius:30px;text-decoration:none;border:0;font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:transform .2s,background .2s}.pill:hover{transform:translateY(-2px);background:#1c5879}.hero{min-height:650px;padding:48px 7% 54px;display:grid;grid-template-columns:.87fr 1.13fr;align-items:center;gap:10px;background:radial-gradient(ellipse at 75% 45%,#e8f6fa 0,rgba(244,250,252,.62) 27%,#fff 67%);overflow:hidden}.eyebrow{font-size:10px;letter-spacing:2.7px;font-weight:750;color:var(--blue)}h1{font-size:clamp(49px,6.2vw,78px);line-height:.99;letter-spacing:-4.8px;margin:20px 0 22px;color:#15384f}h1 span{color:#48a8cc}.intro{max-width:410px;color:var(--muted);font-size:15px;line-height:1.85}.actions{display:flex;align-items:center;gap:22px;margin-top:29px}.text-link{font-size:13px;font-weight:650;color:var(--navy);text-decoration:none}.viewer{height:550px;position:relative;min-width:0}#product{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}#product:active{cursor:grabbing}.viewer:after{content:"";position:absolute;width:56%;height:30px;bottom:48px;left:22%;border-radius:50%;background:#8cbdcc33;filter:blur(17px);pointer-events:none}.viewer-tag{position:absolute;z-index:1;top:19px;right:3%;font-size:9px;letter-spacing:1.7px;color:#75909d;background:#ffffffa8;padding:10px 13px;border:1px solid #e8f0f2;border-radius:20px}.viewer-controls{position:absolute;z-index:1;bottom:23px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap}.control{border:1px solid #dbe7eb;background:#ffffffd9;color:#31566b;border-radius:24px;padding:10px 14px;font:inherit;font-size:11px;font-weight:650;cursor:pointer;box-shadow:0 4px 14px #47768c0d}.control:hover,.control[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:white}.parts{background:#f6fafb;padding:62px 7% 69px}.section-head{text-align:center;max-width:570px;margin:0 auto 32px}.section-head .eyebrow{margin-bottom:12px}.section-head h2,.story h2{font-size:34px;line-height:1.12;letter-spacing:-1.5px;margin:0 0 12px}.section-head p,.story p{font-size:14px;line-height:1.8;color:#7a8d97;margin:0}.part-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;max-width:1040px;margin:auto}.part{border:1px solid #e5edf0;border-radius:15px;background:#fff;padding:21px 20px 18px;min-height:156px;cursor:pointer;text-align:left;color:inherit;transition:border .2s,transform .2s,box-shadow .2s}.part:hover{transform:translateY(-3px);box-shadow:0 13px 30px #244e6010}.part[aria-pressed="true"]{border-color:#63b4cf;box-shadow:0 0 0 3px #5fb4d01c}.part-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.adapter-icon{width:40px;height:40px;border-radius:12px;background:#eef7f9;display:grid;place-items:center;color:#478da7}.adapter-icon svg{width:22px;height:22px}.part small{font-size:9px;letter-spacing:1.5px;color:#98a9b1}.part strong{display:block;font-size:13px;margin-bottom:5px}.part em{display:block;font-style:normal;color:#8899a2;font-size:11px}.story{padding:75px 7%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;max-width:1200px;margin:auto}.story p{max-width:480px}.specs{display:flex;gap:35px;margin-top:25px}.spec b{display:block;font-size:17px}.spec span{display:block;color:#80929b;font-size:10px;margin-top:5px}.story-visual{min-height:250px;border-radius:22px;background:radial-gradient(circle at 50% 48%,#fff 0 26%,#eaf5f8 65%,#f6fafb 100%);display:grid;place-items:center;color:#459bb9;font-size:12px;letter-spacing:2px;font-weight:700}.drop{display:inline-block;margin-right:10px;font-size:24px;vertical-align:middle}footer{background:#123b56;color:#d8e8ee;padding:28px 7%;display:flex;justify-content:space-between;gap:15px;align-items:center;font-size:11px}footer .logo{color:#fff}footer p{margin:0;color:#c0d3dc}@media(max-width:800px){nav{padding:0 5%;height:68px}nav>div:last-child{gap:16px}nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;padding:50px 6% 20px;text-align:center;gap:0}.hero-copy{position:relative;z-index:1}h1{font-size:57px;letter-spacing:-3.6px}.intro{margin:auto}.actions{justify-content:center}.viewer{height:440px;margin-top:-8px}.viewer-controls{bottom:15px}.parts{padding:55px 6%}.part-grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr;gap:25px;padding:58px 7%}.story-visual{min-height:190px}}@media(max-width:430px){h1{font-size:48px}.viewer{height:390px}.viewer-controls{gap:5px}.control{padding:9px 11px;font-size:10px}.part{padding:16px 14px}.section-head h2,.story h2{font-size:29px}.specs{gap:20px}footer{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
-
 <body>
-
-<nav>
-  <div class="logo">SoftDrop<span>.</span></div>
-  <div>
-    <a href="#features">Features</a>
-    <a href="#technology">Technology</a>
-    <a href="#product">Product</a>
-    <a class="nav-btn" href="#product">Explore</a>
-  </div>
-</nav>
-
-<main>
-<section class="hero">
-
-  <div>
-    <div class="eyebrow">THE FUTURE OF CLEANER WATER</div>
-
-    <h1>
-      Pure Water.<br>
-      <span>Simply Better.</span>
-    </h1>
-
-    <p class="description">
-      Meet SoftDrop. A thoughtfully designed faucet-mounted
-      water filter that brings a smarter water experience
-      directly to your kitchen.
-    </p>
-
-    <div class="hero-actions">
-      <a class="cta" href="#product">Explore SoftDrop ↗</a>
-      <a class="secondary" href="#features">Discover more ↓</a>
-    </div>
-  </div>
-
-  <div class="viewer" id="product">
-    <canvas id="product"></canvas>
-    <div class="viewer-label">DRAG TO ROTATE · INTERACTIVE 3D</div>
-  </div>
-
-</section>
-
-<section class="features" id="features">
-  <div class="eyebrow">DESIGNED AROUND WATER</div>
-  <h2 class="section-title">Small change. Better experience.</h2>
-  <p class="section-desc">
-    Modern design meets everyday convenience.
-    Discover the details behind SoftDrop.
-  </p>
-
-  <div class="feature-grid">
-    <div class="feature">
-      <div class="feature-icon">💧</div>
-      <h3>Water filtration</h3>
-      <p>Explore the filtration system and its intended water-treatment capabilities.</p>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">⚙️</div>
-      <h3>Easy installation</h3>
-      <p>Designed around a faucet-mounted format with interchangeable adapters.</p>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">✨</div>
-      <h3>Modern design</h3>
-      <p>A clean white and metallic finish designed to complement modern kitchens.</p>
-    </div>
-  </div>
-</section>
-
-<section class="product-story" id="technology">
-  <div class="eyebrow">THE SOFTDROP EXPERIENCE</div>
-  <h2>Designed for everyday living.</h2>
-  <p>
-    A compact faucet-mounted design, thoughtfully presented
-    with a focus on simplicity, functionality and aesthetics.
-    Discover every detail of your SoftDrop filter.
-  </p>
-</section>
-
-</main>
-
-<footer>
-  <div class="logo" style="color:white">SoftDrop<span>.</span></div>
-  <p>Pure Water. Simply Better. © 2026 SoftDrop</p>
-</footer>
-
+<nav><div class="logo">SoftDrop<span>.</span></div><div><a href="#details">Design</a><a href="#adapters">Adapters</a><a class="pill nav-cta" href="#product">Explore the filter</a></div></nav>
+<main><section class="hero" id="product"><div class="hero-copy"><div class="eyebrow">A MORE THOUGHTFUL WAY TO FILTER</div><h1>Pure water.<br><span>Simply better.</span></h1><p class="intro">A refined faucet-mounted filter, shaped in clean porcelain white and polished chrome. Turn it, take it apart, and explore every detail.</p><div class="actions"><a class="pill" href="#adapters">Find your fit&nbsp; ↗</a><a class="text-link" href="#details">Discover the design ↓</a></div></div><div class="viewer"><canvas id="canvas" aria-label="Interactive 3D SoftDrop faucet water filter. Drag to rotate."></canvas><div class="viewer-tag">SOFTDROP · PRODUCT 01</div><div class="viewer-controls"><button class="control" id="explode" aria-pressed="false">Exploded view</button><button class="control" id="reset">Reset view</button><button class="control" id="spin" aria-pressed="true">360° spin</button></div></div></section>
+<section class="parts" id="adapters"><div class="section-head"><div class="eyebrow">A SECURE, SIMPLE CONNECTION</div><h2>Four adapters. One easy fit.</h2><p>Choose a connector to see how the filter meets your tap. Each adapter is designed for a snug, dependable fit.</p></div><div class="part-grid" role="group" aria-label="Choose a faucet adapter"><button class="part" data-adapter="0" aria-pressed="true"><div class="part-top"><span class="adapter-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 4h10v5H7zM9 9v10h6V9M7 19h10"/></svg></span><small>01</small></div><strong>Standard thread</strong><em>Everyday external fit</em></button><button class="part" data-adapter="1" aria-pressed="false"><div class="part-top"><span class="adapter-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 4h10v5H7zM8 9v10h8V9M5 19h14M9 6h6"/></svg></span><small>02</small></div><strong>Fine thread</strong><em>Precision threaded fit</em></button><button class="part" data-adapter="2" aria-pressed="false"><div class="part-top"><span class="adapter-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 4h8v4l2 2v7l-2 3H8l-2-3v-7l2-2zM8 8h8M6 13h12"/></svg></span><small>03</small></div><strong>Universal sleeve</strong><em>Flexible collar connection</em></button><button class="part" data-adapter="3" aria-pressed="false"><div class="part-top"><span class="adapter-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6v5l2 2v9H7v-9l2-2zM9 8h6M7 14h10"/></svg></span><small>04</small></div><strong>Compact tap</strong><em>Short neck connector</em></button></div></section>
+<section class="story" id="details"><div><div class="eyebrow">ENGINEERED FOR THE EVERYDAY</div><h2>Considered down to the last curve.</h2><p>A softly contoured filter body meets a weighty polished-metal base. A simple outlet and neatly stepped faucet connector keep the silhouette compact and easy to understand.</p><div class="specs"><div class="spec"><b>01</b><span>Porcelain-white shell</span></div><div class="spec"><b>02</b><span>Polished chrome body</span></div><div class="spec"><b>04</b><span>Interchangeable adapters</span></div></div></div><div class="story-visual"><span><span class="drop">⌁</span>DESIGNED AROUND WATER</span></div></section></main>
+<footer><div class="logo">SoftDrop<span>.</span></div><p>Pure water. Simply better. &nbsp; © 2026 SoftDrop</p></footer>
 <script type="module">
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
-const canvas = document.querySelector('#product');
-
-const scene = new THREE.Scene();
-
-const camera = new THREE.PerspectiveCamera(
-  35, 1, 0.1, 100
-);
-camera.position.set(5, 3, 8);
-
-const renderer = new THREE.WebGLRenderer({
-  canvas,
-  antialias:true,
-  alpha:true
-});
-
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.25;
-
-const controls = new OrbitControls(camera,canvas);
-controls.enableDamping = true;
-controls.autoRotate = true;
-controls.autoRotateSpeed = 1;
-controls.enablePan = false;
-controls.minDistance = 5;
-controls.maxDistance = 12;
-
-scene.add(new THREE.HemisphereLight(0xffffff,0x9db6c5,2));
-
-const light = new THREE.DirectionalLight(0xffffff,3);
-light.position.set(4,7,6);
-scene.add(light);
-
-const fill = new THREE.DirectionalLight(0x9bdcf5,2);
-fill.position.set(-5,2,-4);
-scene.add(fill);
-
-const group = new THREE.Group();
-scene.add(group);
-
-const white = new THREE.MeshPhysicalMaterial({
-  color:0xf5f6f3,
-  roughness:0.23,
-  metalness:0.08,
-  clearcoat:0.8
-});
-
-const chrome = new THREE.MeshStandardMaterial({
-  color:0xb8c2ca,
-  metalness:0.95,
-  roughness:0.18
-});
-
-const dark = new THREE.MeshStandardMaterial({
-  color:0x273d4b,
-  metalness:0.6,
-  roughness:0.3
-});
-
-function cylinder(radiusTop,radiusBottom,height,material,x,y,z) {
-  const mesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(
-      radiusTop,radiusBottom,height,64
-    ),material
-  );
-  mesh.position.set(x,y,z);
-  group.add(mesh);
-  return mesh;
-}
-
-// Main white filter housing
-cylinder(0.78,0.78,2.15,white,0,0.15,0);
-
-// Upper silver connector
-cylinder(0.48,0.48,0.24,chrome,0,1.34,0);
-cylinder(0.29,0.29,0.30,chrome,0,1.58,0);
-
-// Horizontal faucet connection
-const pipe = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.17,0.17,1.15,48),
-  chrome
-);
-pipe.rotation.z=Math.PI/2;
-pipe.position.set(0.55,1.59,0);
-group.add(pipe);
-
-// Faucet attachment ring
-const ring = new THREE.Mesh(
-  new THREE.TorusGeometry(0.23,0.065,16,64),
-  chrome
-);
-ring.rotation.y=Math.PI/2;
-ring.position.set(1.15,1.59,0);
-group.add(ring);
-
-// Lower chrome housing
-cylinder(0.81,0.81,0.62,chrome,0,-1.24,0);
-
-// Lower dark ring
-cylinder(0.78,0.78,0.09,dark,0,-0.91,0);
-
-// Bottom outlet
-cylinder(0.39,0.39,0.35,chrome,0,-1.73,0);
-cylinder(0.30,0.30,0.07,dark,0,-1.93,0);
-
-// Outlet face
-cylinder(0.27,0.27,0.035,chrome,0,-1.99,0);
-
-// Branding panel
-const panel = new THREE.Mesh(
-  new THREE.BoxGeometry(0.64,0.42,0.035),
-  new THREE.MeshStandardMaterial({
-    color:0xffffff,
-    roughness:0.4
-  })
-);
-panel.position.set(0,0.2,0.79);
-group.add(panel);
-
-// SoftDrop brand mark
-const textureCanvas=document.createElement('canvas');
-textureCanvas.width=512;
-textureCanvas.height=256;
-const ctx=textureCanvas.getContext('2d');
-
-ctx.fillStyle='#ffffff';
-ctx.fillRect(0,0,512,256);
-ctx.fillStyle='#153c59';
-ctx.font='bold 75px Arial';
-ctx.textAlign='center';
-ctx.fillText('SoftDrop',256,145);
-
-const texture=new THREE.CanvasTexture(textureCanvas);
-const label=new THREE.Mesh(
-  new THREE.PlaneGeometry(0.60,0.30),
-  new THREE.MeshBasicMaterial({
-    map:texture,
-    transparent:true
-  })
-);
-label.position.set(0,0.2,0.814);
-group.add(label);
-
-// Ground shadow
-const floor = new THREE.Mesh(
-  new THREE.CircleGeometry(2.2,64),
-  new THREE.MeshBasicMaterial({
-    color:0xdcebf0,
-    transparent:true,
-    opacity:0.35
-  })
-);
-floor.rotation.x=-Math.PI/2;
-floor.position.y=-2.06;
-scene.add(floor);
-
-function resize(){
-  const w=canvas.clientWidth;
-  const h=canvas.clientHeight;
-  camera.aspect=w/h;
-  camera.updateProjectionMatrix();
-  renderer.setSize(w,h,false);
-}
-
-new ResizeObserver(resize).observe(canvas);
-resize();
-
-function animate(){
-  requestAnimationFrame(animate);
-  controls.update();
-  renderer.render(scene,camera);
-}
-
-animate();
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const canvas=document.querySelector('#canvas'), scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(5.1,3.1,8.4);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.17;
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.06;controls.enablePan=false;controls.minDistance=5.4;controls.maxDistance=12;controls.target.set(0,0,0);controls.autoRotate=true;controls.autoRotateSpeed=.65;
+scene.add(new THREE.HemisphereLight(0xf4fbff,0x7891a0,2.0));
+const key=new THREE.DirectionalLight(0xfff8ef,3.4);key.position.set(4,7,5);scene.add(key);const fill=new THREE.DirectionalLight(0xc4efff,2.5);fill.position.set(-5,2,3);scene.add(fill);const rim=new THREE.DirectionalLight(0xffffff,3.2);rim.position.set(-2,5,-5);scene.add(rim);
+// Bright studio panels are broad soft reflections for the metallic components.
+const pmrem=new THREE.PMREMGenerator(renderer);const env=pmrem.fromScene(new (class extends THREE.Scene{constructor(){super();this.background=new THREE.Color(0xdceaf0);const a=new THREE.Mesh(new THREE.PlaneGeometry(12,8),new THREE.MeshBasicMaterial({color:0xffffff}));a.position.set(0,2,-4);this.add(a);const b=new THREE.Mesh(new THREE.PlaneGeometry(3,8),new THREE.MeshBasicMaterial({color:0x8fc6dc}));b.position.set(-4,1,0);b.rotation.y=Math.PI/2;this.add(b);const c=new THREE.Mesh(new THREE.PlaneGeometry(2,8),new THREE.MeshBasicMaterial({color:0xffffff}));c.position.set(4,1,0);c.rotation.y=-Math.PI/2;this.add(c)}})());scene.environment=env.texture;pmrem.dispose();
+const product=new THREE.Group();scene.add(product);const pieces=[];
+const porcelain=new THREE.MeshPhysicalMaterial({color:0xf7f8f5,roughness:.2,metalness:.04,clearcoat:.75,clearcoatRoughness:.17});const chrome=new THREE.MeshPhysicalMaterial({color:0xd6e0e5,metalness:1,roughness:.13,clearcoat:.3,envMapIntensity:1.5});const darkChrome=new THREE.MeshStandardMaterial({color:0x42545e,metalness:.85,roughness:.23});const rubber=new THREE.MeshStandardMaterial({color:0x263a45,roughness:.56});const blue=new THREE.MeshStandardMaterial({color:0x2b7897,metalness:.3,roughness:.3});
+function part(geo,mat,pos,parent=product){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cyl(rt,rb,h,mat,pos,radial=64,parent=product){return part(new THREE.CylinderGeometry(rt,rb,h,radial,1),mat,pos,parent)}
+function groupPiece(y,offset){const g=new THREE.Group();g.position.y=y;product.add(g);pieces.push({g,base:y,offset});return g}
+// Upper faucet joint with ridged threaded sleeve
+const connector=groupPiece(0, .48);cyl(.31,.31,.16,chrome,[0,1.38,0],64,connector);cyl(.235,.235,.32,chrome,[0,1.61,0],64,connector);cyl(.255,.255,.11,darkChrome,[0,1.81,0],64,connector);for(let i=0;i<6;i++)cyl(.258,.258,.018,chrome,[0,1.70+i*.035,0],48,connector);
+// Side faucet arm with concentric compression collars
+const arm=part(new THREE.CylinderGeometry(.145,.145,.82,48),chrome,[.48,1.60,0],connector);arm.rotation.z=Math.PI/2;cyl(.2,.2,.12,chrome,[.91,1.60,0],64,connector);const collar=cyl(.155,.155,.12,darkChrome,[1.005,1.60,0],64,connector);collar.rotation.z=Math.PI/2;const socket=cyl(.19,.19,.11,chrome,[1.095,1.60,0],64,connector);socket.rotation.z=Math.PI/2;
+// Four adapters sit visibly on a compact carousel; selection lifts the chosen fitting.
+const adapterGroup=new THREE.Group();connector.add(adapterGroup);adapterGroup.position.set(0,1.93,0);const adapterParts=[];const names=['Standard thread','Fine thread','Universal sleeve','Compact tap'];
+for(let i=0;i<4;i++){const a=new THREE.Group();const angle=i*Math.PI/2;a.position.set(Math.cos(angle)*.37,0,Math.sin(angle)*.37);a.rotation.y=-angle;adapterGroup.add(a);const metal=i===2?darkChrome:chrome;cyl(.14,.16,.20,metal,[0,.13,0],48,a);cyl(.105,.105,.10,rubber,[0,.28,0],48,a);cyl(.12,.12,.035,metal,[0,.34,0],48,a);if(i<2)for(let t=0;t<4;t++)cyl(.145,.145,.012,chrome,[0,.12+t*.034,0],40,a);adapterParts.push(a)}
+// White housing shell, slight shoulder and fine seam lines.
+const shell=groupPiece(.10,-.1);cyl(.68,.73,1.68,porcelain,[0,.05,0],96,shell);cyl(.70,.68,.15,porcelain,[0,.90,0],96,shell);cyl(.69,.73,.10,porcelain,[0,-.83,0],96,shell);
+// Narrow machined silver rings at housing joins
+const seamTop=cyl(.706,.706,.025,chrome,[0,.82,0],96,shell);const seamBottom=cyl(.726,.726,.028,chrome,[0,-.83,0],96,shell);
+// SoftDrop mark as a curved front-facing disc and crisp canvas label
+const mark=cyl(.17,.17,.012,blue,[0,.17,.734],48,shell);mark.rotation.x=Math.PI/2;
+const tc=document.createElement('canvas');tc.width=768;tc.height=300;const x=tc.getContext('2d');x.clearRect(0,0,768,300);x.fillStyle='#153b54';x.font='700 104px Arial';x.textAlign='center';x.fillText('SoftDrop',384,140);x.fillStyle='#4aa7c8';x.font='500 28px Arial';x.letterSpacing='9px';x.fillText('PURE WATER, SIMPLY BETTER',384,196);const tex=new THREE.CanvasTexture(tc);tex.colorSpace=THREE.SRGBColorSpace;const label=part(new THREE.PlaneGeometry(.74,.29),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}),[0,.18,.736],shell);
+// Bottom polished-metal body, inset dark gasket, stepped outlet with perforated face.
+const lower=groupPiece(-.05,-.28);cyl(.74,.67,.55,chrome,[0,-1.23,0],96,lower);cyl(.685,.685,.08,darkChrome,[0,-.925,0],96,lower);cyl(.65,.60,.07,chrome,[0,-1.54,0],96,lower);cyl(.37,.37,.29,chrome,[0,-1.72,0],80,lower);cyl(.30,.30,.045,darkChrome,[0,-1.89,0],64,lower);const face=cyl(.265,.265,.028,chrome,[0,-1.93,0],64,lower);
+// Outlet perforations on lower face
+for(let ring=0;ring<3;ring++){const count=ring===0?1:ring===1?8:14,r=ring===0?0:ring===1?.105:.19;for(let i=0;i<count;i++){const ang=2*Math.PI*i/count;const dot=part(new THREE.CircleGeometry(.012,12),rubber,[Math.cos(ang)*r,-1.946,Math.sin(ang)*r],lower);dot.rotation.x=-Math.PI/2}}
+// soft studio shadow disc
+const shadow=part(new THREE.CircleGeometry(1.65,64),new THREE.MeshBasicMaterial({color:0x8bb8c7,transparent:true,opacity:.10,depthWrite:false}),[0,-2.18,0],product);shadow.rotation.x=-Math.PI/2;
+let exploded=false,selected=0;
+function setAdapter(i){selected=i;adapterParts.forEach((a,n)=>{a.userData.target=n===i ? .16 : 0;a.scale.setScalar(n===i?1.08:1)});document.querySelectorAll('.part').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))}
+document.querySelectorAll('.part').forEach((b,i)=>b.addEventListener('click',()=>setAdapter(i)));
+document.querySelector('#explode').addEventListener('click',e=>{exploded=!exploded;e.currentTarget.setAttribute('aria-pressed',String(exploded));e.currentTarget.textContent=exploded?'Assembled view':'Exploded view'});
+document.querySelector('#reset').addEventListener('click',()=>{controls.reset();camera.position.set(5.1,3.1,8.4);controls.target.set(0,0,0);product.rotation.y=0;setAdapter(0)});
+document.querySelector('#spin').addEventListener('click',e=>{controls.autoRotate=!controls.autoRotate;e.currentTarget.setAttribute('aria-pressed',String(controls.autoRotate));e.currentTarget.textContent=controls.autoRotate?'360° spin':'Spin paused'});
+function resize(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();const target=exploded?1:0;for(const p of pieces){p.g.position.y+=((p.base+p.offset*target)-p.g.position.y)*.075}adapterParts.forEach(a=>{const y=a.userData.target||0;a.position.y+=(y-a.position.y)*.10});controls.update();renderer.render(scene,camera)}animate();
 </script>
-
-</body>
-</html>
+</body></html>
