@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoftDrop | Pure Water. Simply Better.</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  font-family: Arial, sans-serif;
+  color:#17364c;
+  background:#fff;
+  overflow-x:hidden;
+}
+
+nav {
+  height:78px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #edf1f4;
+}
+
+.logo {
+  font-size:29px;
+  font-weight:800;
+  letter-spacing:-1.5px;
+  color:#153c59;
+}
+
+.logo span { color:#45a8d1; }
+
+nav a {
+  text-decoration:none;
+  color:#526879;
+  margin-left:28px;
+  font-size:13px;
+}
+
+.nav-btn, .cta {
+  background:#153c59;
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:13px 23px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.hero {
+  min-height:680px;
+  padding:55px 7%;
+  display:grid;
+  grid-template-columns:0.9fr 1.1fr;
+  align-items:center;
+  background:radial-gradient(ellipse at 75% 45%,#e8f6fb 0%,#fff 65%);
+}
+
+.eyebrow {
+  color:#3a9cc5;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:3px;
+  margin-bottom:22px;
+}
+
+h1 {
+  font-size:clamp(48px,6vw,78px);
+  line-height:1.04;
+  letter-spacing:-4px;
+  color:#15364e;
+  max-width:520px;
+}
+
+h1 span { color:#42a8cf; }
+
+.description {
+  margin:25px 0 30px;
+  color:#71818c;
+  font-size:17px;
+  line-height:1.8;
+  max-width:420px;
+}
+
+.hero-actions {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.secondary {
+  color:#153c59;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.viewer {
+  height:540px;
+  position:relative;
+}
+
+#product {
+  width:100%;
+  height:100%;
+  display:block;
+  cursor:grab;
+}
+
+.viewer-label {
+  position:absolute;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#8299a6;
+  font-size:11px;
+  letter-spacing:2px;
+  white-space:nowrap;
+  pointer-events:none;
+}
+
+.features {
+  padding:90px 7%;
+  text-align:center;
+  background:#f7fafc;
+}
+
+.section-title {
+  font-size:38px;
+  letter-spacing:-1.5px;
+  margin:15px auto;
+}
+
+.section-desc {
+  color:#80909b;
+  line-height:1.8;
+  max-width:540px;
+  margin:0 auto 45px;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.feature {
+  padding:35px 25px;
+  background:white;
+  border:1px solid #edf1f4;
+  border-radius:18px;
+}
+
+.feature-icon {
+  font-size:35px;
+  margin-bottom:20px;
+}
+
+.feature h3 { margin-bottom:12px; }
+
+.feature p {
+  color:#84929b;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.product-story {
+  padding:100px 7%;
+  text-align:center;
+}
+
+.product-story h2 {
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+.product-story p {
+  color:#80909b;
+  max-width:600px;
+  line-height:1.8;
+  margin:auto;
+}
+
+footer {
+  padding:35px 7%;
+  background:#153c59;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+@media(max-width:750px) {
+  nav { padding:0 5%; }
+  nav a:not(.nav-btn) { display:none; }
+  .hero {
+    grid-template-columns:1fr;
+    padding:65px 6% 25px;
+    text-align:center;
+  }
+  h1 { margin:auto; }
+  .description { margin:20px auto; }
+  .hero-actions { justify-content:center; }
+  .viewer { height:410px; }
+  .feature-grid { grid-template-columns:1fr; }
+  .section-title { font-size:31px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">SoftDrop<span>.</span></div>
+  <div>
+    <a href="#features">Features</a>
+    <a href="#technology">Technology</a>
+    <a href="#product">Product</a>
+    <a class="nav-btn" href="#product">Explore</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+
+  <div>
+    <div class="eyebrow">THE FUTURE OF CLEANER WATER</div>
+
+    <h1>
+      Pure Water.<br>
+      <span>Simply Better.</span>
+    </h1>
+
+    <p class="description">
+      Meet SoftDrop. A thoughtfully designed faucet-mounted
+      water filter that brings a smarter water experience
+      directly to your kitchen.
+    </p>
+
+    <div class="hero-actions">
+      <a class="cta" href="#product">Explore SoftDrop ↗</a>
+      <a class="secondary" href="#features">Discover more ↓</a>
+    </div>
+  </div>
+
+  <div class="viewer" id="product">
+    <canvas id="product"></canvas>
+    <div class="viewer-label">DRAG TO ROTATE · INTERACTIVE 3D</div>
+  </div>
+
+</section>
+
+<section class="features" id="features">
+  <div class="eyebrow">DESIGNED AROUND WATER</div>
+  <h2 class="section-title">Small change. Better experience.</h2>
+  <p class="section-desc">
+    Modern design meets everyday convenience.
+    Discover the details behind SoftDrop.
+  </p>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="feature-icon">💧</div>
+      <h3>Water filtration</h3>
+      <p>Explore the filtration system and its intended water-treatment capabilities.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">⚙️</div>
+      <h3>Easy installation</h3>
+      <p>Designed around a faucet-mounted format with interchangeable adapters.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✨</div>
+      <h3>Modern design</h3>
+      <p>A clean white and metallic finish designed to complement modern kitchens.</p>
+    </div>
+  </div>
+</section>
+
+<section class="product-story" id="technology">
+  <div class="eyebrow">THE SOFTDROP EXPERIENCE</div>
+  <h2>Designed for everyday living.</h2>
+  <p>
+    A compact faucet-mounted design, thoughtfully presented
+    with a focus on simplicity, functionality and aesthetics.
+    Discover every detail of your SoftDrop filter.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo" style="color:white">SoftDrop<span>.</span></div>
+  <p>Pure Water. Simply Better. © 2026 SoftDrop</p>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const canvas = document.querySelector('#product');
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  35, 1, 0.1, 100
+);
+camera.position.set(5, 3, 8);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias:true,
+  alpha:true
+});
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+
+const controls = new OrbitControls(camera,canvas);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1;
+controls.enablePan = false;
+controls.minDistance = 5;
+controls.maxDistance = 12;
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x9db6c5,2));
+
+const light = new THREE.DirectionalLight(0xffffff,3);
+light.position.set(4,7,6);
+scene.add(light);
+
+const fill = new THREE.DirectionalLight(0x9bdcf5,2);
+fill.position.set(-5,2,-4);
+scene.add(fill);
+
+const group = new THREE.Group();
+scene.add(group);
+
+const white = new THREE.MeshPhysicalMaterial({
+  color:0xf5f6f3,
+  roughness:0.23,
+  metalness:0.08,
+  clearcoat:0.8
+});
+
+const chrome = new THREE.MeshStandardMaterial({
+  color:0xb8c2ca,
+  metalness:0.95,
+  roughness:0.18
+});
+
+const dark = new THREE.MeshStandardMaterial({
+  color:0x273d4b,
+  metalness:0.6,
+  roughness:0.3
+});
+
+function cylinder(radiusTop,radiusBottom,height,material,x,y,z) {
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(
+      radiusTop,radiusBottom,height,64
+    ),material
+  );
+  mesh.position.set(x,y,z);
+  group.add(mesh);
+  return mesh;
+}
+
+// Main white filter housing
+cylinder(0.78,0.78,2.15,white,0,0.15,0);
+
+// Upper silver connector
+cylinder(0.48,0.48,0.24,chrome,0,1.34,0);
+cylinder(0.29,0.29,0.30,chrome,0,1.58,0);
+
+// Horizontal faucet connection
+const pipe = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.17,0.17,1.15,48),
+  chrome
+);
+pipe.rotation.z=Math.PI/2;
+pipe.position.set(0.55,1.59,0);
+group.add(pipe);
+
+// Faucet attachment ring
+const ring = new THREE.Mesh(
+  new THREE.TorusGeometry(0.23,0.065,16,64),
+  chrome
+);
+ring.rotation.y=Math.PI/2;
+ring.position.set(1.15,1.59,0);
+group.add(ring);
+
+// Lower chrome housing
+cylinder(0.81,0.81,0.62,chrome,0,-1.24,0);
+
+// Lower dark ring
+cylinder(0.78,0.78,0.09,dark,0,-0.91,0);
+
+// Bottom outlet
+cylinder(0.39,0.39,0.35,chrome,0,-1.73,0);
+cylinder(0.30,0.30,0.07,dark,0,-1.93,0);
+
+// Outlet face
+cylinder(0.27,0.27,0.035,chrome,0,-1.99,0);
+
+// Branding panel
+const panel = new THREE.Mesh(
+  new THREE.BoxGeometry(0.64,0.42,0.035),
+  new THREE.MeshStandardMaterial({
+    color:0xffffff,
+    roughness:0.4
+  })
+);
+panel.position.set(0,0.2,0.79);
+group.add(panel);
+
+// SoftDrop brand mark
+const textureCanvas=document.createElement('canvas');
+textureCanvas.width=512;
+textureCanvas.height=256;
+const ctx=textureCanvas.getContext('2d');
+
+ctx.fillStyle='#ffffff';
+ctx.fillRect(0,0,512,256);
+ctx.fillStyle='#153c59';
+ctx.font='bold 75px Arial';
+ctx.textAlign='center';
+ctx.fillText('SoftDrop',256,145);
+
+const texture=new THREE.CanvasTexture(textureCanvas);
+const label=new THREE.Mesh(
+  new THREE.PlaneGeometry(0.60,0.30),
+  new THREE.MeshBasicMaterial({
+    map:texture,
+    transparent:true
+  })
+);
+label.position.set(0,0.2,0.814);
+group.add(label);
+
+// Ground shadow
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(2.2,64),
+  new THREE.MeshBasicMaterial({
+    color:0xdcebf0,
+    transparent:true,
+    opacity:0.35
+  })
+);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-2.06;
+scene.add(floor);
+
+function resize(){
+  const w=canvas.clientWidth;
+  const h=canvas.clientHeight;
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w,h,false);
+}
+
+new ResizeObserver(resize).observe(canvas);
+resize();
+
+function animate(){
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene,camera);
+}
+
+animate();
+</script>
+
+</body>
+</html>
